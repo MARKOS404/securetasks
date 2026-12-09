@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+*.py -text
+*.ps1 -text

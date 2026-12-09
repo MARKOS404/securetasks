@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Εγγραφή | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="form-card">
+        <p class="eyebrow">Νέος λογαριασμός</p>
+        <h1>Δημιουργία λογαριασμού</h1>
+        <p class="form-intro">Όλα τα πεδία είναι υποχρεωτικά.</p>
+
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.username.label }}
+                {{ form.username(autocomplete="username", autofocus=true) }}
+                {% for error in form.username.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(type="email", autocomplete="email") }}
+                {% for error in form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(autocomplete="new-password") }}
+                <p class="field-help">12+ χαρακτήρες με κεφαλαίο, πεζό, αριθμό και σύμβολο.</p>
+                {% for error in form.password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(autocomplete="new-password") }}
+                {% for error in form.confirm_password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            {{ form.submit(class="button primary-button full-width") }}
+        </form>
+
+        <p class="form-switch">Έχεις λογαριασμό; <a href="{{ url_for('login') }}">Συνδέσου</a>.</p>
+    </div>
+</section>
+{% endblock %}

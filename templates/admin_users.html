@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Διαχείριση χρηστών | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-heading">
+        <p class="eyebrow">Περιοχή administrator</p>
+        <h1>Διαχείριση χρηστών</h1>
+        <p>Οι administrators μπορούν να αλλάξουν ρόλους και να απενεργοποιήσουν λογαριασμούς.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Χρήστης</th>
+                    <th>Ρόλος</th>
+                    <th>Κατάσταση</th>
+                    <th>Εργασίες</th>
+                    <th>Ενέργειες</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>
+                            <strong>{{ user.username }}</strong>
+                            <span class="muted-block">{{ user.email }}</span>
+                        </td>
+                        <td>{{ "Administrator" if user.is_admin else "Χρήστης" }}</td>
+                        <td>{{ "Ενεργός" if user.active else "Ανενεργός" }}</td>
+                        <td>{{ user.tasks|length }}</td>
+                        <td>
+                            {% if user.id == current_user.id %}
+                                <span class="muted-block">Τρέχων λογαριασμός</span>
+                            {% else %}
+                                <div class="table-actions">
+                                    <form method="post" action="{{ url_for('toggle_user_role', user_id=user.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="link-button" type="submit">Αλλαγή ρόλου</button>
+                                    </form>
+                                    <form method="post" action="{{ url_for('toggle_user_active', user_id=user.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="link-button danger-link" type="submit">
+                                            {{ "Απενεργοποίηση" if user.active else "Ενεργοποίηση" }}
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

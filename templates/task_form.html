@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="form-card task-form-card">
+        <p class="eyebrow">Διαχείριση εργασιών</p>
+        <h1>{{ page_title }}</h1>
+
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.title.label }}
+                {{ form.title(autofocus=true, maxlength=120) }}
+                {% for error in form.title.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.description.label }}
+                {{ form.description(rows=7, maxlength=2000) }}
+                <p class="field-help">Προαιρετικό πεδίο, έως 2.000 χαρακτήρες.</p>
+                {% for error in form.description.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div class="form-actions">
+                {{ form.submit(class="button primary-button") }}
+                <a class="button ghost-button" href="{{ url_for('dashboard') }}">Ακύρωση</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

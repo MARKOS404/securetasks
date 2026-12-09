@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>{% block title %}SecureTasks{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Κύρια πλοήγηση">
+            <a class="logo" href="{{ url_for('index') }}">
+                <span class="logo-mark" aria-hidden="true">S</span>
+                SecureTasks
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Αρχική</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}">Οι εργασίες μου</a>
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin_users') }}">Διαχείριση</a>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="nav-button">Αποσύνδεση</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Σύνδεση</a>
+                    <a class="nav-cta" href="{{ url_for('register') }}">Εγγραφή</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="flash-region" aria-live="polite" aria-atomic="true">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}" role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+        </div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>SecureTasks · Εργασία Ασφάλειας Πληροφοριακών Συστημάτων</p>
+    </footer>
+</body>
+</html>

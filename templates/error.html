@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <p class="error-code">{{ code }}</p>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a class="button primary-button" href="{{ url_for('index') }}">Επιστροφή στην αρχική</a>
+</section>
+{% endblock %}

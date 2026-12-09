@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Αρχική | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Ασφαλής διαχείριση εργασιών</p>
+        <h1>Οι υποχρεώσεις σου, σε τάξη και υπό έλεγχο.</h1>
+        <p class="hero-text">
+            Δημιούργησε προσωπικές εργασίες, παρακολούθησε την πρόοδό τους
+            και διατήρησε τα δεδομένα σου προστατευμένα.
+        </p>
+
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                <a class="button primary-button" href="{{ url_for('dashboard') }}">Προβολή εργασιών</a>
+            {% else %}
+                <a class="button primary-button" href="{{ url_for('register') }}">Δημιουργία λογαριασμού</a>
+                <a class="button secondary-button" href="{{ url_for('login') }}">Σύνδεση</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="features" aria-label="Βασικά χαρακτηριστικά">
+    <article class="feature-card">
+        <span class="feature-number">01</span>
+        <h2>Προσωπικές εργασίες</h2>
+        <p>Κάθε χρήστης βλέπει και διαχειρίζεται αποκλειστικά τις δικές του εγγραφές.</p>
+    </article>
+
+    <article class="feature-card">
+        <span class="feature-number">02</span>
+        <h2>Έλεγχος πρόσβασης</h2>
+        <p>Οι λειτουργίες προστατεύονται με σύνδεση, ασφαλείς συνεδρίες και διακριτούς ρόλους.</p>
+    </article>
+
+    <article class="feature-card">
+        <span class="feature-number">03</span>
+        <h2>Προστασία δεδομένων</h2>
+        <p>Τα δεδομένα ελέγχονται στην είσοδο και μεταδίδονται μέσω κρυπτογραφημένης σύνδεσης HTTPS.</p>
+    </article>
+</section>
+{% endblock %}

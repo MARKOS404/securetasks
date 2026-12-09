@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Οι εργασίες μου | SecureTasks{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-heading split-heading">
+        <div>
+            <p class="eyebrow">Προσωπικός χώρος</p>
+            <h1>Οι εργασίες μου</h1>
+            <p>Συνδεδεμένος ως <strong>{{ current_user.username }}</strong>.</p>
+        </div>
+        <a class="button primary-button" href="{{ url_for('create_task') }}">Νέα εργασία</a>
+    </div>
+
+    {% if tasks %}
+        <div class="task-grid">
+            {% for task in tasks %}
+                <article class="task-card{% if task.completed %} task-completed{% endif %}">
+                    <div class="task-card-top">
+                        <span class="status-pill{% if task.completed %} status-done{% endif %}">
+                            {{ "Ολοκληρωμένη" if task.completed else "Σε εκκρεμότητα" }}
+                        </span>
+                        <time datetime="{{ task.created_at.isoformat() }}">
+                            {{ task.created_at.strftime('%d/%m/%Y') }}
+                        </time>
+                    </div>
+                    <h2>{{ task.title }}</h2>
+                    {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+
+                    <div class="task-actions">
+                        <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="button secondary-button small-button" type="submit">
+                                {{ "Επαναφορά" if task.completed else "Ολοκλήρωση" }}
+                            </button>
+                        </form>
+                        <a class="button ghost-button small-button" href="{{ url_for('edit_task', task_id=task.id) }}">Επεξεργασία</a>
+                        <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="button danger-button small-button" type="submit">Διαγραφή</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <span aria-hidden="true">✓</span>
+            <h2>Δεν υπάρχουν ακόμη εργασίες</h2>
+            <p>Δημιούργησε την πρώτη σου εργασία για να ξεκινήσεις.</p>
+            <a class="button primary-button" href="{{ url_for('create_task') }}">Δημιουργία εργασίας</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
